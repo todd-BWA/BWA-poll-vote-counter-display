@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Garage Era — Live Poll Results</title>
+<style>
+  @font-face {
+    font-family: 'Bungee-fallback';
+  }
+  :root{
+    --black:#000000;
+    --white:#ffffff;
+    --grey:#5D5E60;
+    --purple:#7442C8;
+  }
+  *{box-sizing:border-box;}
+  html,body{
+    margin:0;padding:0;background:var(--black);color:var(--white);
+    font-family:'Space Mono','Courier New',Courier,monospace;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:600px;margin:0 auto;padding:32px 20px 48px;}
+  .logo{display:block;width:150px;max-width:60%;margin:0 auto 24px;}
+  .eyebrow{
+    text-align:center;font-size:12px;letter-spacing:3px;color:var(--grey);
+    text-transform:uppercase;margin:0 0 8px;
+  }
+  h1{
+    font-family:'Bungee','Impact','Arial Black',Arial,sans-serif;
+    text-align:center;font-size:28px;color:var(--white);margin:0 0 20px;
+    line-height:1.2;
+  }
+  .yourvote{
+    background:var(--black);border:3px solid var(--white);border-radius:12px;
+    padding:18px;text-align:center;margin:0 0 28px;display:none;
+  }
+  .yourvote.show{display:block;}
+  .yourvote p{margin:0 0 6px;font-size:11px;letter-spacing:2px;color:var(--grey);text-transform:uppercase;}
+  .yourvote strong{
+    font-family:'Bungee','Impact','Arial Black',Arial,sans-serif;
+    font-size:19px;color:var(--white);
+  }
+  .board{
+    background:var(--white);border:2px solid var(--black);border-radius:12px;
+    padding:20px 18px;margin:0 0 24px;
+  }
+  .board-title{
+    font-family:'Bungee','Impact','Arial Black',Arial,sans-serif;
+    color:var(--black);font-size:15px;letter-spacing:1px;text-transform:uppercase;
+    margin:0 0 16px;text-align:center;
+  }
+  .row{margin:0 0 16px;}
+  .row:last-child{margin-bottom:0;}
+  .row-head{
+    display:flex;justify-content:space-between;align-items:baseline;
+    margin:0 0 5px;gap:8px;
+  }
+  .row-label{
+    color:var(--black);font-size:13px;font-weight:700;letter-spacing:.2px;
+  }
+  .row-label.mine::after{
+    content:"YOUR PICK";
+    display:inline-block;margin-left:6px;background:var(--purple);color:var(--white);
+    font-size:9px;letter-spacing:1px;padding:2px 6px;border-radius:4px;vertical-align:middle;
+  }
+  .row-pct{color:var(--grey);font-size:12px;white-space:nowrap;}
+  .bar-track{
+    background:#eee;border-radius:6px;height:14px;overflow:hidden;
+    border:1px solid #000;
+  }
+  .bar-fill{
+    height:100%;background:var(--purple);width:0%;
+    transition:width .9s cubic-bezier(.2,.8,.2,1);
+    border-radius:5px 0 0 5px;
+  }
+  .row.leading .bar-fill{background:var(--black);}
+  .total-line{
+    text-align:center;color:var(--grey);font-size:12px;margin:0 0 28px;
+  }
+  .cta-label{
+    text-align:center;font-family:'Bungee','Impact','Arial Black',Arial,sans-serif;
+    font-size:14px;letter-spacing:1px;color:var(--purple);text-transform:uppercase;
+    margin:0 0 14px;
+  }
+  .cta-btn{
+    display:block;width:100%;text-align:center;background:var(--black);color:var(--white);
+    font-family:'Bungee','Impact','Arial Black',Arial,sans-serif;font-size:21px;
+    letter-spacing:1px;text-decoration:none;padding:20px 10px;border-radius:12px;
+    font-weight:900;border:5px solid var(--purple);
+    box-shadow:0 0 10px 3px var(--purple),0 0 26px 9px rgba(116,66,200,0.75);
+    margin:0 0 14px;
+  }
+  .footer{
+    text-align:center;color:var(--grey);font-size:13px;line-height:1.6;margin-top:30px;
+  }
+  .loading{text-align:center;color:var(--grey);padding:40px 0;font-size:13px;letter-spacing:1px;}
+  .err{text-align:center;color:var(--grey);padding:20px 0;font-size:13px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a href="https://www.bwaffirmations.com" target="_blank" rel="noopener">
+    <img class="logo" alt="Black &amp; White Affirmations" src="https://cdn.klaviyomail.com/company/T6pmQG/images/6a6e22c6-ef4b-4a8c-aad0-760f8781a4cc.png"/>
+  </a>
+  <p class="eyebrow">Garage Era &middot; Live Poll</p>
+  <h1>WHERE THE VOTE STANDS</h1>
+
+  <div id="yourvote" class="yourvote">
+    <p>You voted</p>
+    <strong id="yourvote-text">—</strong>
+  </div>
+
+  <div id="board" class="board">
+    <p class="board-title">Current Standings</p>
+    <div id="rows"><div class="loading">Tallying votes…</div></div>
+  </div>
+
+  <p id="total-line" class="total-line"></p>
+
+  <p class="cta-label">Two ways to skip the line</p>
+  <a class="cta-btn" id="cta-key" href="https://www.bwaffirmations.com/garage-era?openvip=1&utm_source=klaviyo&utm_medium=email&utm_campaign=poll_results" target="_blank" rel="noopener">GET MY VIP KEY</a>
+
+  <div class="footer">
+    <p>Hand lettered by Ray, Hand pressed in Todd's Garage, intentionally, for you.</p>
+    <p style="text-transform:uppercase;margin-top:14px;">Black &amp; White Affirmations</p>
+    <p>Wear Words You Believe</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  var ENDPOINT = "https://script.google.com/macros/s/AKfycbzg9vo7lX8p7GHjvLM0xfSSaoH5tEBEzLxAiozWZJ_B5O54SCWUcQalQ9IDFfDZaKfT/exec";
+
+  var LABELS = {
+    i_am_unstoppable: "I Am Unstoppable",
+    i_thrive_in_adversity: "I Thrive In Adversity",
+    love_starts_with_me: "Love Starts With Me",
+    you_are_enough: "You Are Enough",
+    i_am_enough: "I Am Enough",
+    my_family_loves_me_so_much: "My Family Loves Me So Much"
+  };
+  var ORDER = ["i_am_unstoppable","i_thrive_in_adversity","love_starts_with_me","you_are_enough","i_am_enough","my_family_loves_me_so_much"];
+
+  function qs(name){
+    var m = new RegExp('[?&]'+name+'=([^&]*)').exec(window.location.search);
+    return m ? decodeURIComponent(m[1].replace(/\+/g,' ')) : null;
+  }
+
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+
+  function render(data){
+    var counts = data.counts || {};
+    var total = data.total || 0;
+    var vote = data.vote;
+
+    if (vote && LABELS[vote]) {
+      document.getElementById('yourvote').className = 'yourvote show';
+      document.getElementById('yourvote-text').textContent = LABELS[vote];
+    }
+
+    var maxCount = 0;
+    ORDER.forEach(function(k){ if ((counts[k]||0) > maxCount) maxCount = counts[k]||0; });
+
+    var html = '';
+    ORDER.forEach(function(k){
+      var c = counts[k] || 0;
+      var pct = total > 0 ? Math.round((c/total)*100) : 0;
+      var isLeading = maxCount > 0 && c === maxCount;
+      var isMine = (k === vote);
+      html += '<div class="row'+(isLeading?' leading':'')+'">'
+        + '<div class="row-head">'
+        + '<span class="row-label'+(isMine?' mine':'')+'">'+esc(LABELS[k])+'</span>'
+        + '<span class="row-pct">'+c+' vote'+(c===1?'':'s')+' &middot; '+pct+'%</span>'
+        + '</div>'
+        + '<div class="bar-track"><div class="bar-fill" data-pct="'+pct+'"></div></div>'
+        + '</div>';
+    });
+    document.getElementById('rows').innerHTML = html;
+    document.getElementById('total-line').textContent = total + ' vote' + (total===1?'':'s') + ' counted so far';
+
+    requestAnimationFrame(function(){
+      var fills = document.querySelectorAll('.bar-fill');
+      fills.forEach(function(el){ el.style.width = el.getAttribute('data-pct') + '%'; });
+    });
+  }
+
+  function showError(){
+    document.getElementById('rows').innerHTML = '<div class="err">Couldn\'t load live standings right now — check back in a bit.</div>';
+  }
+
+  function jsonpFallback(url){
+    var cbName = '__pollCb' + Date.now();
+    window[cbName] = function(data){
+      render(data);
+      delete window[cbName];
+      script.remove();
+    };
+    var script = document.createElement('script');
+    script.src = url + '&callback=' + cbName;
+    script.onerror = showError;
+    document.body.appendChild(script);
+    setTimeout(function(){
+      if (window[cbName]) { showError(); delete window[cbName]; }
+    }, 8000);
+  }
+
+  function load(){
+    var vote = qs('vote');
+    var noCount = qs('nocount') === '1';
+    var url = ENDPOINT + '?' + (vote ? 'vote=' + encodeURIComponent(vote) : 'vote=');
+    if (noCount) url += '&count=0';
+
+    var dedupeKey = 'bwa_poll_voted_' + (vote || 'none');
+    if (vote && !noCount) {
+      try {
+        if (localStorage.getItem(dedupeKey)) {
+          url += '&count=0';
+        } else {
+          localStorage.setItem(dedupeKey, '1');
+        }
+      } catch(e){ /* storage unavailable, proceed without dedupe */ }
+    }
+
+    fetch(url, {method:'GET', mode:'cors'})
+      .then(function(r){
+        if (!r.ok) throw new Error('bad status');
+        return r.json();
+      })
+      .then(render)
+      .catch(function(){ jsonpFallback(url); });
+  }
+
+  load();
+})();
+</script>
+</body>
+</html>
