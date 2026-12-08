@@ -22,7 +22,7 @@
   /* header */
   .logo{display:block;width:120px;max-width:50%;margin:0 auto 22px;}
   .eyebrow{
-    text-align:center;font-size:11px;letter-spacing:3px;color:var(--grey);
+    text-align:center;font-size:12px;letter-spacing:3px;color:var(--white);
     text-transform:uppercase;margin:0 0 8px;
   }
   h1{
@@ -31,7 +31,7 @@
     line-height:1.25;
   }
   .sub{
-    text-align:center;color:var(--grey);font-size:12.5px;line-height:1.6;
+    text-align:center;color:var(--white);font-size:14px;line-height:1.6;
     margin:0 0 26px;
   }
 
@@ -41,7 +41,7 @@
     padding:14px 16px;text-align:center;margin:0 0 28px;display:none;
   }
   .yourvote.show{display:block;}
-  .yourvote p{margin:0 0 5px;font-size:10px;letter-spacing:2px;color:var(--grey);text-transform:uppercase;}
+  .yourvote p{margin:0 0 5px;font-size:11px;letter-spacing:2px;color:var(--white);text-transform:uppercase;}
   .yourvote strong{
     font-family:'Bungee','Impact','Arial Black',Arial,sans-serif;
     font-size:16px;color:var(--white);
@@ -54,7 +54,7 @@
     margin:0 0 4px;
   }
   .section-sub{
-    color:var(--grey);font-size:11px;margin:0 0 14px;
+    color:var(--white);font-size:12.5px;margin:0 0 14px;
   }
 
   /* standings card — dark, bordered, divided rows instead of a flat white block */
@@ -65,13 +65,19 @@
   .row{
     display:flex;align-items:flex-start;gap:10px;
     padding:14px 0;border-top:1px solid #2a2a2a;
+    transition:background .3s;
   }
   .row:first-child{border-top:none;}
+  .row.leading{
+    margin:0 -12px;padding:14px 12px;border-radius:8px;border-top:none;
+    background:rgba(116,66,200,0.14);
+    box-shadow:0 0 0 1px var(--purple),0 0 16px 2px rgba(116,66,200,0.55);
+  }
   .row-num{
     font-family:'Bungee','Impact','Arial Black',Arial,sans-serif;
-    font-size:13px;color:var(--grey);width:20px;flex-shrink:0;padding-top:1px;
+    font-size:14px;color:var(--white);width:20px;flex-shrink:0;padding-top:1px;
   }
-  .row.leading .row-num{color:var(--purple);}
+  .row.leading .row-num{color:var(--purple);text-shadow:0 0 8px rgba(116,66,200,0.9);}
   .row-main{flex:1;min-width:0;}
   .row-head{
     display:flex;justify-content:space-between;align-items:baseline;
@@ -88,11 +94,11 @@
     font-weight:900;
   }
   .leading-tag{
-    display:inline-block;margin-left:6px;background:var(--white);color:var(--black);
+    display:inline-block;margin-left:6px;background:var(--purple);color:var(--white);
     font-size:8px;letter-spacing:1px;padding:2px 5px;border-radius:4px;vertical-align:middle;
-    font-weight:900;
+    font-weight:900;box-shadow:0 0 6px 1px rgba(116,66,200,0.8);
   }
-  .row-pct{color:var(--grey);font-size:11px;white-space:nowrap;flex-shrink:0;}
+  .row-pct{color:var(--white);font-size:12px;white-space:nowrap;flex-shrink:0;}
   .bar-track{
     background:#1b1b1b;border-radius:5px;height:8px;overflow:hidden;
   }
@@ -101,10 +107,13 @@
     transition:width .9s cubic-bezier(.2,.8,.2,1);
     border-radius:4px;
   }
-  .row.leading .bar-fill{background:var(--white);}
+  .row.leading .bar-fill{
+    background:var(--purple);
+    box-shadow:0 0 8px 1px rgba(116,66,200,0.9);
+  }
 
   .total-line{
-    text-align:center;color:var(--grey);font-size:11px;margin:0 0 30px;letter-spacing:.5px;
+    text-align:center;color:var(--white);font-size:12.5px;margin:0 0 30px;letter-spacing:.5px;
   }
 
   /* CTA block, matches email treatment */
@@ -126,15 +135,15 @@
   }
 
   .footer{
-    text-align:center;color:var(--grey);font-size:11px;line-height:1.7;margin-top:28px;
+    text-align:center;color:var(--white);font-size:12.5px;line-height:1.7;margin-top:28px;
   }
   .footer .brand{
     text-transform:uppercase;letter-spacing:1px;margin-top:12px;color:var(--white);
     font-family:'Bungee','Impact','Arial Black',Arial,sans-serif;font-size:11px;
   }
 
-  .loading{text-align:center;color:var(--grey);padding:30px 0;font-size:12px;letter-spacing:1px;}
-  .err{text-align:center;color:var(--grey);padding:18px 0;font-size:12px;}
+  .loading{text-align:center;color:var(--white);padding:30px 0;font-size:13px;letter-spacing:1px;}
+  .err{text-align:center;color:var(--white);padding:18px 0;font-size:13px;}
 </style>
 </head>
 <body>
