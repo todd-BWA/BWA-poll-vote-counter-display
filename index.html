@@ -275,40 +275,13 @@
     }, 8000);
   }
 
-  var KLAVIYO_COMPANY_ID = "T6pmQG";
-
-  function fireVoteCastEvent(vote, email){
-    if (!vote || !email) return;
-    try {
-      fetch('https://a.klaviyo.com/client/events/?company_id=' + KLAVIYO_COMPANY_ID, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'revision': '2024-10-15'
-        },
-        body: JSON.stringify({
-          data: {
-            type: 'event',
-            attributes: {
-              properties: { vote: vote },
-              metric: { data: { type: 'metric', attributes: { name: 'Affirmation Poll Vote Cast' } } },
-              profile: { data: { type: 'profile', attributes: { email: email } } }
-            }
-          }
-        })
-      }).catch(function(){ /* best-effort, never block the page on this */ });
-    } catch(e) { /* ignore */ }
-  }
-
   function load(){
     var vote = qs('vote');
-    var email = qs('email');
     var noCount = qs('nocount') === '1';
     var url = ENDPOINT + '?' + (vote ? 'vote=' + encodeURIComponent(vote) : 'vote=');
     if (noCount) url += '&count=0';
 
     var dedupeKey = 'bwa_poll_voted_' + (vote || 'none');
-    var klaviyoDedupeKey = 'bwa_poll_klaviyo_event_' + (vote || 'none');
     if (vote && !noCount) {
       try {
         if (localStorage.getItem(dedupeKey)) {
@@ -316,11 +289,7 @@
         } else {
           localStorage.setItem(dedupeKey, '1');
         }
-        if (email && !localStorage.getItem(klaviyoDedupeKey)) {
-          localStorage.setItem(klaviyoDedupeKey, '1');
-          fireVoteCastEvent(vote, email);
-        }
-      } catch(e){ /* storage unavailable, proceed without dedupe */ if (email) fireVoteCastEvent(vote, email); }
+      } catch(e){ /* storage unavailable, proceed without dedupe */ }
     }
 
     fetch(url, {method:'GET', mode:'cors'})
