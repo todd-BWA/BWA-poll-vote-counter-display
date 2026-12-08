@@ -5,9 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Garage Era — Live Poll Results</title>
 <style>
-  @font-face {
-    font-family: 'Bungee-fallback';
-  }
   :root{
     --black:#000000;
     --white:#ffffff;
@@ -20,86 +17,124 @@
     font-family:'Space Mono','Courier New',Courier,monospace;
     -webkit-font-smoothing:antialiased;
   }
-  .wrap{max-width:380px;margin:0 auto;padding:28px 18px 36px;}
-  .logo{display:block;width:110px;max-width:50%;margin:0 auto 18px;}
+  .wrap{max-width:420px;margin:0 auto;padding:36px 22px 44px;}
+
+  /* header */
+  .logo{display:block;width:120px;max-width:50%;margin:0 auto 22px;}
   .eyebrow{
     text-align:center;font-size:11px;letter-spacing:3px;color:var(--grey);
-    text-transform:uppercase;margin:0 0 6px;
+    text-transform:uppercase;margin:0 0 8px;
   }
   h1{
     font-family:'Bungee','Impact','Arial Black',Arial,sans-serif;
-    text-align:center;font-size:21px;color:var(--white);margin:0 0 18px;
+    text-align:center;font-size:24px;color:var(--white);margin:0 0 10px;
     line-height:1.25;
   }
+  .sub{
+    text-align:center;color:var(--grey);font-size:12.5px;line-height:1.6;
+    margin:0 0 26px;
+  }
+
+  /* your vote */
   .yourvote{
-    background:var(--black);border:2px solid var(--white);border-radius:10px;
-    padding:12px 14px;text-align:center;margin:0 0 18px;display:none;
+    border:3px solid var(--white);border-radius:10px;
+    padding:14px 16px;text-align:center;margin:0 0 28px;display:none;
   }
   .yourvote.show{display:block;}
-  .yourvote p{margin:0 0 4px;font-size:10px;letter-spacing:2px;color:var(--grey);text-transform:uppercase;}
+  .yourvote p{margin:0 0 5px;font-size:10px;letter-spacing:2px;color:var(--grey);text-transform:uppercase;}
   .yourvote strong{
     font-family:'Bungee','Impact','Arial Black',Arial,sans-serif;
-    font-size:15px;color:var(--white);
+    font-size:16px;color:var(--white);
   }
+
+  /* section label, echoes the email's purple eyebrow labels */
+  .section-label{
+    color:var(--purple);font-family:'Bungee','Impact','Arial Black',Arial,sans-serif;
+    font-size:12px;letter-spacing:1.5px;text-transform:uppercase;
+    margin:0 0 4px;
+  }
+  .section-sub{
+    color:var(--grey);font-size:11px;margin:0 0 14px;
+  }
+
+  /* standings card — dark, bordered, divided rows instead of a flat white block */
   .board{
-    background:var(--white);border:2px solid var(--black);border-radius:10px;
-    padding:16px 14px;margin:0 0 16px;
+    border:2px solid var(--white);border-radius:10px;
+    padding:4px 16px;margin:0 0 10px;
   }
-  .board-title{
+  .row{
+    display:flex;align-items:flex-start;gap:10px;
+    padding:14px 0;border-top:1px solid #2a2a2a;
+  }
+  .row:first-child{border-top:none;}
+  .row-num{
     font-family:'Bungee','Impact','Arial Black',Arial,sans-serif;
-    color:var(--black);font-size:12px;letter-spacing:1px;text-transform:uppercase;
-    margin:0 0 12px;text-align:center;
+    font-size:13px;color:var(--grey);width:20px;flex-shrink:0;padding-top:1px;
   }
-  .row{margin:0 0 11px;}
-  .row:last-child{margin-bottom:0;}
+  .row.leading .row-num{color:var(--purple);}
+  .row-main{flex:1;min-width:0;}
   .row-head{
     display:flex;justify-content:space-between;align-items:baseline;
-    margin:0 0 4px;gap:6px;
+    margin:0 0 6px;gap:8px;
   }
   .row-label{
-    color:var(--black);font-size:12px;font-weight:700;letter-spacing:.2px;
-    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;
+    color:var(--white);font-size:13px;font-weight:700;letter-spacing:.2px;
   }
+  .row-label.mine{color:var(--white);}
   .row-label.mine::after{
-    content:"YOU";
-    display:inline-block;margin-left:5px;background:var(--purple);color:var(--white);
-    font-size:8px;letter-spacing:.5px;padding:1px 5px;border-radius:4px;vertical-align:middle;
+    content:"YOUR PICK";
+    display:inline-block;margin-left:6px;background:var(--purple);color:var(--white);
+    font-size:8px;letter-spacing:1px;padding:2px 5px;border-radius:4px;vertical-align:middle;
+    font-weight:900;
+  }
+  .leading-tag{
+    display:inline-block;margin-left:6px;background:var(--white);color:var(--black);
+    font-size:8px;letter-spacing:1px;padding:2px 5px;border-radius:4px;vertical-align:middle;
+    font-weight:900;
   }
   .row-pct{color:var(--grey);font-size:11px;white-space:nowrap;flex-shrink:0;}
   .bar-track{
-    background:#eee;border-radius:5px;height:9px;overflow:hidden;
-    border:1px solid #000;
+    background:#1b1b1b;border-radius:5px;height:8px;overflow:hidden;
   }
   .bar-fill{
     height:100%;background:var(--purple);width:0%;
     transition:width .9s cubic-bezier(.2,.8,.2,1);
-    border-radius:4px 0 0 4px;
+    border-radius:4px;
   }
-  .row.leading .bar-fill{background:var(--black);}
+  .row.leading .bar-fill{background:var(--white);}
+
   .total-line{
-    text-align:center;color:var(--grey);font-size:11px;margin:0 0 22px;
+    text-align:center;color:var(--grey);font-size:11px;margin:0 0 30px;letter-spacing:.5px;
+  }
+
+  /* CTA block, matches email treatment */
+  .cta-wrap{
+    border-top:1px solid #2a2a2a;padding-top:24px;
   }
   .cta-label{
     text-align:center;font-family:'Bungee','Impact','Arial Black',Arial,sans-serif;
-    font-size:12px;letter-spacing:1px;color:var(--purple);text-transform:uppercase;
-    margin:0 0 12px;
+    font-size:13px;letter-spacing:1px;color:var(--purple);text-transform:uppercase;
+    margin:0 0 14px;
   }
   .cta-btn{
     display:block;width:100%;text-align:center;background:var(--black);color:var(--white);
-    font-family:'Bungee','Impact','Arial Black',Arial,sans-serif;font-size:16px;
-    letter-spacing:.5px;text-decoration:none;padding:15px 10px;border-radius:10px;
+    font-family:'Bungee','Impact','Arial Black',Arial,sans-serif;font-size:17px;
+    letter-spacing:.5px;text-decoration:none;padding:16px 10px;border-radius:10px;
     font-weight:900;border:4px solid var(--purple);
     box-shadow:0 0 8px 2px var(--purple),0 0 20px 7px rgba(116,66,200,0.65);
-    margin:0 0 12px;
+    margin:0 0 16px;
   }
+
   .footer{
-    text-align:center;color:var(--grey);font-size:11px;line-height:1.6;margin-top:24px;
+    text-align:center;color:var(--grey);font-size:11px;line-height:1.7;margin-top:28px;
   }
-  .loading{text-align:center;color:var(--grey);padding:28px 0;font-size:12px;letter-spacing:1px;}
-  .err{text-align:center;color:var(--grey);padding:16px 0;font-size:12px;}
-  @media (min-width:420px){
-    .wrap{max-width:400px;}
+  .footer .brand{
+    text-transform:uppercase;letter-spacing:1px;margin-top:12px;color:var(--white);
+    font-family:'Bungee','Impact','Arial Black',Arial,sans-serif;font-size:11px;
   }
+
+  .loading{text-align:center;color:var(--grey);padding:30px 0;font-size:12px;letter-spacing:1px;}
+  .err{text-align:center;color:var(--grey);padding:18px 0;font-size:12px;}
 </style>
 </head>
 <body>
@@ -107,27 +142,32 @@
   <a href="https://www.bwaffirmations.com" target="_blank" rel="noopener">
     <img class="logo" alt="Black &amp; White Affirmations" src="https://cdn.klaviyomail.com/company/T6pmQG/images/6a6e22c6-ef4b-4a8c-aad0-760f8781a4cc.png"/>
   </a>
-  <p class="eyebrow">Garage Era &middot; Live Poll</p>
+  <p class="eyebrow">Garage Era &middot; Vote Tracker</p>
   <h1>WHERE THE VOTE STANDS</h1>
+  <p class="sub">Ray's counting every vote by hand. Here's how it's shaking out, live.</p>
 
   <div id="yourvote" class="yourvote">
     <p>You voted</p>
     <strong id="yourvote-text">—</strong>
   </div>
 
-  <div id="board" class="board">
-    <p class="board-title">Current Standings</p>
-    <div id="rows"><div class="loading">Tallying votes…</div></div>
+  <p class="section-label">Live Standings</p>
+  <p class="section-sub">Ranked by votes &middot; updates on refresh</p>
+
+  <div class="board">
+    <div id="rows"><div class="loading">Tallying votes&hellip;</div></div>
   </div>
 
   <p id="total-line" class="total-line"></p>
 
-  <p class="cta-label">Two ways to skip the line</p>
-  <a class="cta-btn" id="cta-key" href="https://www.bwaffirmations.com/garage-era?openvip=1&utm_source=klaviyo&utm_medium=email&utm_campaign=poll_results" target="_blank" rel="noopener">GET MY VIP KEY</a>
+  <div class="cta-wrap">
+    <p class="cta-label">Two ways to skip the line</p>
+    <a class="cta-btn" id="cta-key" href="https://www.bwaffirmations.com/garage-era?openvip=1&utm_source=klaviyo&utm_medium=email&utm_campaign=poll_results" target="_blank" rel="noopener">GET MY VIP KEY</a>
+  </div>
 
   <div class="footer">
     <p>Hand lettered by Ray, Hand pressed in Todd's Garage, intentionally, for you.</p>
-    <p style="text-transform:uppercase;margin-top:14px;">Black &amp; White Affirmations</p>
+    <p class="brand">Black &amp; White Affirmations</p>
     <p>Wear Words You Believe</p>
   </div>
 </div>
@@ -167,21 +207,27 @@
       document.getElementById('yourvote-text').textContent = LABELS[vote];
     }
 
-    var maxCount = 0;
-    ORDER.forEach(function(k){ if ((counts[k]||0) > maxCount) maxCount = counts[k]||0; });
+    // Rank options by vote count, highest first — a leaderboard, not a flat list.
+    var entries = ORDER.map(function(k){ return { key:k, count: counts[k] || 0 }; });
+    entries.sort(function(a,b){ return b.count - a.count; });
+    var maxCount = entries.length ? entries[0].count : 0;
 
     var html = '';
-    ORDER.forEach(function(k){
-      var c = counts[k] || 0;
+    entries.forEach(function(e, i){
+      var c = e.count;
       var pct = total > 0 ? Math.round((c/total)*100) : 0;
       var isLeading = maxCount > 0 && c === maxCount;
-      var isMine = (k === vote);
+      var isMine = (e.key === vote);
+      var num = String(i+1).padStart ? String(i+1).padStart(2,'0') : ('0'+(i+1)).slice(-2);
       html += '<div class="row'+(isLeading?' leading':'')+'">'
+        + '<div class="row-num">'+num+'</div>'
+        + '<div class="row-main">'
         + '<div class="row-head">'
-        + '<span class="row-label'+(isMine?' mine':'')+'">'+esc(LABELS[k])+'</span>'
+        + '<span class="row-label'+(isMine?' mine':'')+'">'+esc(LABELS[e.key])+(isLeading && !isMine ? '<span class="leading-tag">LEADING</span>' : '')+'</span>'
         + '<span class="row-pct">'+c+' vote'+(c===1?'':'s')+' &middot; '+pct+'%</span>'
         + '</div>'
         + '<div class="bar-track"><div class="bar-fill" data-pct="'+pct+'"></div></div>'
+        + '</div>'
         + '</div>';
     });
     document.getElementById('rows').innerHTML = html;
