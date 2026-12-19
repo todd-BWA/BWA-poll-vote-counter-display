@@ -160,7 +160,7 @@
   </a>
   <p class="eyebrow">Garage Era &middot; Line Jumper Crew</p>
   <h1 id="headline">BUILD YOUR CREW</h1>
-  <p class="sub" id="subhead">Get 4 friends in and your whole crew is inside the Vault at <strong>11&nbsp;AM, Dec&nbsp;16</strong> &mdash; a full hour before everyone else.</p>
+  <p class="sub" id="subhead">Get 4 friends in and your whole crew is inside the Vault at <strong>11&nbsp;AM, Jan&nbsp;20</strong> &mdash; a full hour before everyone else.</p>
 
   <div class="board">
     <div class="progress-label">
@@ -170,7 +170,7 @@
     <div class="bar-track"><div class="bar-fill" id="bar-fill"></div></div>
     <div class="slots" id="slots"></div>
     <div class="qualified-banner" id="qualified-banner">
-      <p>CREW'S FULL. YOU'RE IN AT 11 AM, DEC 16. &#9733;</p>
+      <p>CREW'S FULL. YOU'RE IN AT 11 AM, JAN 20. &#9733;</p>
     </div>
   </div>
 
@@ -189,7 +189,7 @@
       <input type="text" id="crew-link" readonly />
       <button id="copy-btn">COPY</button>
     </div>
-    <p class="fallback-note">No crew yet by Dec 16? You're still confirmed for <strong>12 Noon</strong> &mdash; a full hour before the public gets in.</p>
+    <p class="fallback-note">No crew yet by Jan 20? You're still confirmed for <strong>12 Noon</strong> &mdash; a full hour before the public gets in.</p>
   </div>
 
   <!-- Friend view: join form -->
@@ -278,7 +278,7 @@
     var link = window.location.origin + window.location.pathname + '?leader=' + encodeURIComponent(leaderEmail) + '&leaderName=' + encodeURIComponent(leaderName);
     document.getElementById('crew-link').value = link;
 
-    var shareText = "Join my BWA Crew — 4 of us in and we're all inside the Vault at 11 AM, Dec 16 — before everyone else: " + link;
+    var shareText = "Join my BWA Crew — 4 of us in and we're all inside the Vault at 11 AM, Jan 20 — before everyone else: " + link;
     document.getElementById('share-sms').href = 'sms:?&body=' + encodeURIComponent(shareText);
     document.getElementById('share-email').href = 'mailto:?subject=' + encodeURIComponent('Join my Garage Era Crew') + '&body=' + encodeURIComponent(shareText);
 
@@ -301,7 +301,7 @@
 
   function setupFriendView(){
     document.getElementById('headline').textContent = "JOIN " + leaderName.toUpperCase() + "'S CREW";
-    document.getElementById('subhead').innerHTML = 'Get in and help unlock <strong>11&nbsp;AM, Dec&nbsp;16</strong> access for the whole crew.';
+    document.getElementById('subhead').innerHTML = 'Get in and help unlock <strong>11&nbsp;AM, Jan&nbsp;20</strong> access for the whole crew.';
     document.getElementById('leader-view').className = 'hidden';
     document.getElementById('friend-view').className = '';
     document.getElementById('leader-name-text').textContent = leaderName;
